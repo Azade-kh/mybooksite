@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}کتاب‌های دسته {{ category.name }}{% endblock %}
+
+{% block content %}
+<h2 class="text-center text-success mb-4">کتاب‌های دسته: {{ category.name }}</h2>
+
+{% if books %}
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for book in books %}
+      <div class="col">
+        <div class="card h-100 shadow-sm border-success">
+          {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ book.title }}</h5>
+            <p class="card-text text-muted">نویسنده: {{ book.author }}</p>
+            <a href="{% url 'book_detail' book.pk %}" class="btn btn-success btn-sm">مشاهده</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-center text-muted">در این دسته هنوز کتابی ثبت نشده است.</p>
+{% endif %}
+{% endblock %}

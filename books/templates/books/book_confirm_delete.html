@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="alert alert-danger p-4 shadow">
+    <h3 class="mb-4">حذف کتاب</h3>
+    <p>آیا مطمئن هستید که می‌خواهید کتاب <strong>{{ object.title }}</strong> را حذف کنید؟</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">حذف نهایی</button>
+      <a href="{% url 'book_list' %}" class="btn btn-secondary">انصراف</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

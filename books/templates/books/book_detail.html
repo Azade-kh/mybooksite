@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}جزئیات کتاب - {{ book.title }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+    {% if book.cover_image %}
+    <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}">
+    {% endif %}
+    <div class="card-body">
+        <h2 class="card-title text-primary">{{ book.title }}</h2>
+        <h5 class="text-muted">نویسنده: {{ book.author }}</h5>
+        <p>سال انتشار: {{ book.publish_year }}</p>
+        <p>دسته: <span class="badge bg-info text-dark">{{ book.category }}</span></p>
+        <p>{{ book.description }}</p>
+    </div>
+</div>
+
+<h4 class="mb-3">نظرات کاربران</h4>
+{% for comment in book.comment_set.all %}
+<div class="mb-3 p-3 border rounded shadow-sm">
+    <strong>{{ comment.name }}</strong> 
+    <small class="text-muted">{{ comment.created_at|date:"Y/m/d H:i" }}</small>
+    <p>{{ comment.text }}</p>
+</div>
+{% empty %}
+<p class="text-secondary">هنوز نظری ثبت نشده است.</p>
+{% endfor %}
+
+<hr>
+<h5>افزودن نظر جدید</h5>
+<form method="post" class="mb-5">
+    {% csrf_token %}
+    {{ comment_form.as_p }}
+    <button type="submit" class="btn btn-primary btn-sm">ثبت نظر</button>
+</form>
+{% endblock %}

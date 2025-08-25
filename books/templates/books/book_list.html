@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+{% block title %}لیست کتاب‌ها{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-center text-primary">لیست کتاب‌ها</h1>
+{% if books %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for book in books %}
+    <div class="col">
+        <div class="card h-100 shadow-sm border-primary">
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <p class="card-text text-muted">نویسنده: {{ book.author }}</p>
+                <a href="{% url 'book_detail' book.pk %}" class="btn btn-primary btn-sm">مشاهده</a>
+                <a href="{% url 'book_edit' book.pk %}" class="btn btn-warning btn-sm">ویرایش</a>
+                <a href="{% url 'book_delete' book.pk %}" class="btn btn-danger btn-sm">حذف</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center text-secondary">کتابی موجود نیست.</p>
+{% endif %}
+{% endblock %}
